@@ -6,7 +6,7 @@
   var Post = window.SupaBirdPost;
   var KEY_STORE = "supabird-api-key";
 
-  var state = { client: null, sets: [], picture: null, thread: null, busy: false };
+  var state = { client: null, sets: [], picture: null, thread: null, busy: false, sent: false };
   var memoryKey = ""; // used when the browser blocks storage
 
   function $(id) {
@@ -110,6 +110,7 @@
       var selection = Post.cleanText(await selectedText());
       var info = (await documentInfo()) || { text: "", drawings: 0 };
       var clickedPicture = !selection && info.drawings > 0;
+      state.sent = false;
       if (clickedPicture) {
         var data = await selectedPicture();
         var blob = data && Post.imageBlob(data.src);
@@ -205,6 +206,7 @@
   }
 
   function renderSets() {
+    state.sent = false;
     $("set").replaceChildren.apply($("set"), state.sets.map(function (s) {
       return el("option", { value: s.id, textContent: s.can_post === false ? s.name + " (paused)" : s.name });
     }));
@@ -249,6 +251,19 @@
     return Post.textLength(Post.cleanText(text), network) + " / " + limit;
   }
 
+  // A thread's boxes are as tall as their text.
+  function fit(area) {
+    if (!area.offsetParent) return;
+    area.style.height = "auto";
+    area.style.height = area.scrollHeight + area.offsetHeight - area.clientHeight + "px";
+  }
+
+  /** Anything the user changes makes it a new post, which may be sent. */
+  function edited() {
+    state.sent = false;
+    render();
+  }
+
   /** Everything that follows from the form. Does not rebuild the thread's text boxes. */
   function render() {
     var form = readForm();
@@ -267,18 +282,20 @@
     $("notes").textContent = notes.join("\n");
     var problem = Post.formProblem(form);
     $("problem").textContent = problem;
-    $("send").disabled = state.busy || !!problem;
+    $("send").disabled = state.busy || state.sent || !!problem;
+    Array.prototype.forEach.call($("parts").querySelectorAll("textarea"), fit);
     $("send").textContent = { draft: "Save draft", next: "Add to next free slot", time: "Schedule" }[form.mode];
   }
 
   function renderThread() {
     var items = state.thread.map(function (text, i) {
-      var area = el("textarea", { className: "form-control", rows: 4, value: text });
+      var area = el("textarea", { className: "form-control", rows: 2, value: text });
       area.setAttribute("aria-label", "Post " + (i + 1));
       area.oninput = function () { state.thread[i] = area.value; };
       var remove = el("button", { type: "button", className: "link", textContent: "Remove" });
       remove.onclick = function () {
         state.thread.splice(i, 1);
+        state.sent = false;
         if (!state.thread.length) return join();
         renderThread();
       };
@@ -292,13 +309,14 @@
     var form = readForm();
     var tight = Post.tightest(form.networks);
     state.thread = Post.splitThread(form.text, tight.limit, tight.network);
+    state.sent = false;
     renderThread();
   }
 
   function join() {
     $("text").value = Post.cleanText(state.thread.join("\n\n"));
     state.thread = null;
-    render();
+    edited();
   }
 
   function lock(busy) {
@@ -312,7 +330,7 @@
 
   async function onSend() {
     var form = readForm();
-    if (state.busy || Post.formProblem(form)) return;
+    if (state.busy || state.sent || Post.formProblem(form)) return;
     var picture = pictureToSend();
     lock(true);
     var sending = false;
@@ -324,10 +342,8 @@
       var done = result.draft
         ? "Draft saved in SupaBird."
         : "Scheduled" + (result.scheduledAt ? " for " + new Date(result.scheduledAt).toLocaleString() : "") + ".";
-      state.thread = null;
-      $("text").value = "";
-      $("source").textContent = "Post text";
-      setPicture(null);
+      state.sent = true;
+      // The next send is a draft again unless a time is picked anew.
       document.querySelector('input[value="draft"]').checked = true;
       lock(false);
       setStatus([done].concat(result.notes).join("\n"), "ok");
@@ -373,8 +389,8 @@
     $("join").onclick = join;
     $("send").onclick = onSend;
     $("set").onchange = renderNetworks;
-    $("compose").addEventListener("input", render);
-    $("compose").addEventListener("change", render);
+    $("compose").addEventListener("input", edited);
+    $("compose").addEventListener("change", edited);
     if (!store.get()) return showSetup();
     setStatus("Connecting");
     try {

@@ -109,6 +109,7 @@ input[type="checkbox"], input[type="radio"] { accent-color: var(--brand); margin
 
 #parts { padding-left: 16px; margin: 0; }
 #parts li { margin-bottom: 8px; }
+#parts textarea { resize: none; overflow: hidden; }
 .over, #notes { color: var(--error); }
 
 #preview { display: block; max-width: 100%; max-height: 110px; border: 1px solid var(--border); border-radius: 3px; }

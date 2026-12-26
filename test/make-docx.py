@@ -17,6 +17,15 @@ body = (para("We shipped our spring update today.")
   + para("It makes planning a week of posts much faster, and the calendar now shows every network side by side.")
   + drawing
   + para("Try it and tell us what you think: https://supabird.io"))
+# `captures` as a second argument writes the document used for the marketplace images instead: text only.
+if sys.argv[2:] == ["captures"]:
+    spaced = lambda t, size: (f'<w:p><w:pPr><w:spacing w:after="240"/></w:pPr><w:r><w:rPr>{"<w:b/>" if size > 24 else ""}'
+      f'<w:sz w:val="{size}"/><w:lang w:val="en-GB"/></w:rPr><w:t>{t}</w:t></w:r></w:p>')
+    body = spaced("Spring launch notes", 36) + "".join(spaced(t, 24) for t in (
+      "Spring launch is live. Here are the four new designs we made this season, and the story behind each one.",
+      "We started this collection in January with one rule: every design had to work in print and on a phone screen. That rule killed half of our first sketches, and the ones that survived are better for it.",
+      "The first design came from a photo of a market stall in Lisbon. We kept the colours and threw away everything else. The second took eleven versions before the type sat right. The third was finished in a single afternoon, which still annoys us a little.",
+      "The fourth one is our favourite. It began as a mistake in the print shop, when two layers were swapped by accident. We liked the wrong version more than the right one, so we kept it."))
 ns = ('xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" '
   'xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" '
   'xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing" '

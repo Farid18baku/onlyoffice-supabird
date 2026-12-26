@@ -130,6 +130,7 @@ async function mockRun(browser, theme) {
   check(sent.path === '/v1/drafts' && sent.body.text === P2, 'draft saved with the selected text');
   check(sent.body.networks.join() === 'x,linkedin' && sent.body.social_set === 'set-a', 'with the picked networks and social set');
   await shot(page, `${theme}-3-draft-saved`);
+  check((await value(panel, '#text')) === P2 && (await panel.locator('#send').isDisabled()), 'the saved text stays and cannot be sent twice');
 
   await clickAway(page);
   await clickPicture(page);
@@ -151,10 +152,13 @@ async function mockRun(browser, theme) {
   const parts = await panel.locator('#parts textarea').count();
   check(parts >= 4, `long text is offered as a thread (${parts} posts)`);
   await shot(page, `${theme}-5-thread`);
+  const clipped = await panel.locator('#parts textarea').evaluateAll((areas) => areas.filter((t) => t.scrollHeight > t.clientHeight + 1).length);
+  check(clipped === 0, 'every post of the thread is shown in full');
   await panel.locator('#send').click();
   await status(panel, /Draft saved/);
   check(mock.writes().at(-1).body.thread.length === parts, 'the thread is saved as a thread');
 
+  await panel.locator('#join').click();
   await panel.locator('#text').fill('Scheduling test');
   await panel.locator('input[value="time"]').check();
   check(await panel.locator('#send').isDisabled(), 'cannot schedule without a time');
