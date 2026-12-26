@@ -12,7 +12,7 @@ SupaBird is a paid app with a free trial; there is no free plan. Nothing is sold
 - **Save as draft** (the default), **Next free slot**, or a date and time.
 - Attaches one picture: click the picture in the document and press **Reload from document**.
 
-It works in the document editor, ONLYOFFICE 8.1.0 or later. The interface is in English.
+It works in the document editor, ONLYOFFICE 8.3.0 or later (tested on 10.0.0). The interface is in English.
 
 ## Set up
 
