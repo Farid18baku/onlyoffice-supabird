@@ -1,0 +1,5 @@
+node_modules/
+test/screens/
+submission/
+BUILD-LOG.md
+.DS_Store

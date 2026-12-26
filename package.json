@@ -1,0 +1,14 @@
+{
+  "name": "onlyoffice-supabird",
+  "version": "1.0.0",
+  "private": true,
+  "description": "SupaBird plugin for the ONLYOFFICE document editor",
+  "license": "MIT",
+  "scripts": {
+    "test": "node --test test/unit.test.js",
+    "test:editor": "node test/editor.e2e.js"
+  },
+  "devDependencies": {
+    "playwright": "^1.57.0"
+  }
+}

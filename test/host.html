@@ -1,0 +1,18 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>ONLYOFFICE test host</title>
+<style>html,body{margin:0;height:100%}</style>
+<div id="editor"></div>
+<script src="/web-apps/apps/api/documents/api.js"></script>
+<script>
+  const q = new URLSearchParams(location.search);
+  new DocsAPI.DocEditor("editor", {
+    width: "100%", height: "100%", documentType: "word",
+    document: { fileType: "docx", key: "k" + Date.now(), title: "Launch notes.docx", url: "http://localhost/web-apps/sbtest/doc.docx" },
+    editorConfig: {
+      user: { id: "t", name: "Tester" },
+      customization: { uiTheme: q.get("theme") === "dark" ? "theme-dark" : "theme-light", forcesave: false },
+      plugins: { pluginsData: [(q.get("plugins") || location.origin + "/sdkjs-plugins/sbtest/") + "config.json"], autostart: q.has("autostart") ? ["asc.{330F71F0-2102-4B38-9618-AF1F5389B9E6}"] : [] },
+    },
+  });
+</script>

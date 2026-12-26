@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SupaBird</title>
+  <script src="https://onlyoffice.github.io/sdkjs-plugins/v1/plugins.js"></script>
+  <link rel="stylesheet" href="https://onlyoffice.github.io/sdkjs-plugins/v1/plugins.css">
+  <link rel="stylesheet" href="scripts/style.css">
+</head>
+<body>
+  <header>
+    <img src="resources/light/icon@2x.png" alt="" width="28" height="28">
+    <h1>SupaBird</h1>
+    <button type="button" id="disconnect" class="link" hidden>Disconnect</button>
+  </header>
+  <p id="account" class="muted" hidden></p>
+
+  <section id="setup" hidden>
+    <h2>Connect your SupaBird account</h2>
+    <p>Turn text from this document into a social media draft or scheduled post.</p>
+    <p class="muted">SupaBird is a paid app with a free trial; there is no free plan. It is an outside online service: the text and picture you send are uploaded to SupaBird.</p>
+    <label for="key">API key</label>
+    <input type="password" id="key" class="form-control" placeholder="sb_live_..." autocomplete="off" spellcheck="false">
+    <p class="muted">Create it in SupaBird under Profile, API &amp; Apps. It is kept in this browser until you press Disconnect.</p>
+    <button type="button" id="connect" class="primary">Test connection and save</button>
+    <p class="links">
+      <a href="https://x.supabird.io" target="_blank" rel="noopener noreferrer">Open SupaBird</a>
+      <a href="https://supabird.io/privacy" target="_blank" rel="noopener noreferrer">Privacy policy</a>
+    </p>
+  </section>
+
+  <section id="compose" hidden>
+    <div class="row">
+      <h2 id="source">Post text</h2>
+      <button type="button" id="reload" class="link" title="Take the selected text again, or the whole document when nothing is selected">Reload from document</button>
+    </div>
+
+    <div id="single">
+      <textarea id="text" class="form-control" rows="9" aria-label="Post text" placeholder="Select text in the document and press Reload, or write here."></textarea>
+      <div class="row">
+        <button type="button" id="split" class="link">Split into a thread</button>
+        <span id="count" class="muted"></span>
+      </div>
+    </div>
+
+    <div id="thread" hidden>
+      <ol id="parts"></ol>
+      <button type="button" id="join" class="link">Join into one post</button>
+    </div>
+
+    <div id="picture" hidden>
+      <label class="choice"><input type="checkbox" id="attach" checked> Attach the selected picture</label>
+      <img id="preview" alt="The selected picture">
+    </div>
+    <p id="left-out" class="muted">Pictures inside selected text are left out. To attach one, click the picture itself and press Reload.</p>
+
+    <label for="set">Social set</label>
+    <select id="set" class="form-control"></select>
+
+    <fieldset>
+      <legend>Networks</legend>
+      <div id="networks"></div>
+    </fieldset>
+
+    <fieldset>
+      <legend>When</legend>
+      <label class="choice"><input type="radio" name="mode" value="draft" checked> Save as draft</label>
+      <label class="choice"><input type="radio" name="mode" value="next"> Next free slot</label>
+      <label class="choice"><input type="radio" name="mode" value="time"> Date and time</label>
+      <input type="datetime-local" id="time" class="form-control" hidden aria-label="Date and time">
+    </fieldset>
+
+    <p id="notes" class="muted"></p>
+    <p id="problem" class="muted"></p>
+    <button type="button" id="send" class="primary">Save draft</button>
+  </section>
+
+  <div id="status" role="status" aria-live="polite" hidden></div>
+
+  <script src="scripts/api.js"></script>
+  <script src="scripts/post.js"></script>
+  <script src="scripts/plugin.js"></script>
+</body>
+</html>
