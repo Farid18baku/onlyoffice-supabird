@@ -8,7 +8,7 @@
   const q = new URLSearchParams(location.search);
   new DocsAPI.DocEditor("editor", {
     width: "100%", height: "100%", documentType: "word",
-    document: { fileType: "docx", key: "k" + Date.now(), title: "Launch notes.docx", url: "http://localhost/web-apps/sbtest/doc.docx" },
+    document: { fileType: "docx", key: "k" + crypto.getRandomValues(new Uint32Array(2)).join(""), title: "Newsletter.docx", url: "http://localhost/web-apps/sbtest/doc.docx" },
     editorConfig: {
       user: { id: "t", name: "Tester" },
       customization: { uiTheme: q.get("theme") === "dark" ? "theme-dark" : "theme-light", forcesave: false },

@@ -1,5 +1,7 @@
 node_modules/
 test/screens/
 submission/
+listing/
 BUILD-LOG.md
+CONTRIBUTION.md
 .DS_Store

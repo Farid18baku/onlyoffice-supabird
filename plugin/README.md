@@ -1,47 +1,53 @@
-# SupaBird for ONLYOFFICE
+# SupaBird panel for the document editor
 
-Turn text from a document into a social media draft or scheduled post in [SupaBird](https://supabird.io).
+You wrote something in ONLYOFFICE and want it on your social networks. This panel hands the text over to
+[SupaBird](https://supabird.io), where it waits as a draft or goes out at the time you set.
 
-SupaBird is a paid app with a free trial; there is no free plan. Nothing is sold inside the plugin.
+The plugin itself has no price. The service behind it does: SupaBird is a subscription that starts with a trial.
 
-## What it does
+## Using it
 
-- Takes the text you selected, or the whole document when nothing is selected, and lets you edit it first.
-- Splits long text into a thread, breaking between paragraphs and sentences where it can.
-- Picks the social set and the networks connected to it: X, LinkedIn, Threads, Bluesky, Instagram, TikTok and Facebook Pages.
-- **Save as draft** (the default), **Next free slot**, or a date and time.
-- Attaches one picture: click the picture in the document and press **Reload from document**.
+Open **Plugins** and press **SupaBird**. A panel appears on the right. The first time, it asks for an API key, which
+SupaBird shows under **Profile** in **API & Apps**.
 
-It works in the document editor, ONLYOFFICE 8.3.0 or later (tested on 10.0.0). The interface is in English.
+The panel then reads your document. If you selected a passage it takes that, otherwise everything. **Read again**
+repeats this after you select something else. You can rewrite the text in the panel; the document stays as it is.
 
-## Set up
+| You want | Do this |
+| :--- | :--- |
+| A thread | Press **Cut into a thread**, shown when the text is too long for a network you ticked. It cuts after paragraphs and sentences where possible, into 25 posts at most. |
+| A picture | Click the picture in the document, then **Read again**. One picture, under 15 MB. |
+| To decide later | Leave **Keep it as a draft** on. It always starts there. |
+| It published | Choose **Use my next open slot** or **Post at a set time**. |
 
-1. In SupaBird, open **Profile**, then **API & Apps**, and create an API key.
-2. In the editor, open the **Plugins** tab and press **SupaBird**.
-3. Paste the key and press **Test connection and save**. The panel shows the account name.
+The networks you can tick are the ones connected in SupaBird: X, Bluesky, Threads, Instagram, TikTok, LinkedIn or
+Facebook Pages.
 
-## Limits
+## Good to know
 
-- Pictures inside selected text are left out. Only the one picture you click is attached, as a PNG under 15 MB.
-- Text formatting (bold, colours, fonts) is not carried over.
-- TikTok posts can be saved as drafts only; schedule them in SupaBird.
-- Instagram posts need a picture to be scheduled.
+- It needs the document editor 8.3.0 or newer. It was tried on Document Server 10.0.0, in light and dark themes.
+- Bold, colours and other formatting are lost, because the networks take plain text.
+- TikTok wants extra answers before a post is scheduled, so from here it only gets drafts.
+- Instagram doesn't schedule a post without a picture.
+- The panel speaks English only.
 
-## Your data
+## What leaves your computer
 
-SupaBird is an outside online service. The plugin talks only to `api.supabird.io`:
+Only `api.supabird.io` is contacted:
 
-- when you connect or open the panel, your API key, to read your account name and social sets;
-- when you press the send button, the text, the attached picture, and the chosen social set, networks and time.
+| When | What is sent |
+| :--- | :--- |
+| The panel opens | Your API key, to look up your account and its networks |
+| You press the send button | The text and picture in the panel, the networks and the time |
 
-There is no analytics or tracking. The API key is kept in the browser's local storage for the address the plugin is
-served from (other plugins served from the same address can read that storage). **Disconnect** removes it, and you can
-revoke the key in SupaBird at any time.
+The plugin measures nothing about you. Your key is stored by the browser under the web address the plugin comes from.
+Plugins from the same address share that storage and could read it. **Sign out** deletes the key here; in SupaBird you
+can cancel it for good.
 
-[Privacy policy](https://supabird.io/privacy) · [Terms](https://supabird.io/terms) · Support: farid@supabird.io
+SupaBird handles what it receives under its [terms](https://supabird.io/terms) and
+[privacy policy](https://supabird.io/privacy).
 
-If your network or ONLYOFFICE server blocks `api.supabird.io`, the plugin says it could not reach SupaBird.
+## Licence and what is included
 
-## License
-
-MIT, see [LICENSE](LICENSE). The SupaBird name and logo belong to SupaBird.
+[MIT](LICENSE), with no third-party code. The contribution is only this plugin's code, texts, screenshots and feather
+icon. The SupaBird name, logo, service, API and API documentation are not part of it.

@@ -4,13 +4,13 @@
 const KEY = 'sb_live_mockkey';
 
 function createMock() {
-  const social = (network, on) => ({ network, username: 'alexrivera', on_for_new_posts: on, api_can_post: true, needs_reconnect: false });
+  const social = (network, on) => ({ network, username: 'example_bakery', on_for_new_posts: on, api_can_post: true, needs_reconnect: false });
   const mock = {
     log: [],
     next: [], // queued answers: { path, status, body, headers }, or { path, fail: true } for no answer
     sets: [
-      { id: 'set-a', name: 'Alex Rivera', is_default: true, socials: [social('x', true), social('linkedin', true), social('threads', false), social('instagram', false), social('tiktok', false)] },
-      { id: 'set-b', name: 'Studio', is_default: false, socials: [social('bluesky', true)] },
+      { id: 'set-a', name: 'Nora Lindqvist', is_default: true, socials: [social('x', true), social('linkedin', true), social('threads', false), social('instagram', false), social('tiktok', false)] },
+      { id: 'set-b', name: 'Harbour Bakery, wholesale', is_default: false, socials: [social('bluesky', true)] },
     ],
   };
   const json = (status, body, headers = {}) => ({ status, body, headers });
@@ -27,7 +27,7 @@ function createMock() {
     }
     if (path === '/upload') return json(auth ? 400 : 200, {});
     if (auth !== `Bearer ${KEY}`) return json(401, { error: 'invalid_api_key', message: 'This API key is not valid.' });
-    if (path === '/v1/me') return json(200, { name: 'Alex Rivera', x_username: 'alexrivera', plan: 'pro' });
+    if (path === '/v1/me') return json(200, { name: 'Nora Lindqvist', x_username: 'example_bakery', plan: 'pro' });
     if (path === '/v1/social-sets') return json(200, { data: mock.sets });
     if (path === '/v1/drafts') return json(201, { id: 'd-1', status: 'unscheduled', warnings: [] });
     if (path === '/v1/posts') return json(201, { id: 'p-1', status: 'scheduled', scheduled_at: body.scheduled_at || '2027-01-04T09:00:00.000Z', cross_post: { skipped: [], warnings: [] } });

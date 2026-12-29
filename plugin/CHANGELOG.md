@@ -2,5 +2,5 @@
 
 ## 1.0.0
 
-* First version: draft or schedule the selected text or the whole document, thread splitting, one picture,
-  light and dark themes.
+First release. A right side panel for the document editor that sends text, and a picture if you like, to SupaBird as a
+draft or a scheduled post.
